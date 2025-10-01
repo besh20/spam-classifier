@@ -12,6 +12,7 @@ function App() {
   const [fileError, setFileError] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
   const [batchEmails, setBatchEmails] = useState([]);
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
   // --- Logic handlers ---
   async function classifyEmail() {
@@ -21,7 +22,7 @@ function App() {
       return;
     }
     setInputError("");
-    const res = await fetch("http://127.0.0.1:5000/predict", {
+    const res = await fetch(`${API_URL}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message }),
@@ -78,7 +79,7 @@ function App() {
       return;
     }
     setFileError("");
-    const res = await fetch("http://127.0.0.1:5000/predict", {
+    const res = await fetch(`${API_URL}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: batchEmails }),
